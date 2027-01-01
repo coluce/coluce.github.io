@@ -211,6 +211,67 @@
     border-radius: 3px;
   }
 
+  /* Carrossel: a faixa rola sozinha com o dedo; os botões dependem do script no fim da página. */
+  .carousel{ margin: 0 0 16px; }
+  .carousel-track{
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--panel-line);
+    border-radius: 3px;
+  }
+  .carousel-track::-webkit-scrollbar{ display: none; }
+  .carousel-track:focus-visible{
+    outline: 1px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .carousel-track li{
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .carousel .project-shot{
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .carousel-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .carousel-bar[hidden]{ display: none; }
+  .carousel-bar button{
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1px solid var(--panel-line);
+    border-radius: 3px;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .carousel-bar button:hover,
+  .carousel-bar button:focus-visible{
+    color: var(--amber);
+    border-color: var(--amber-dim);
+  }
+  .carousel-bar button:focus-visible{
+    outline: 1px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .carousel-status{
+    color: var(--muted);
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
   .project-head{
     display: flex;
     align-items: baseline;
@@ -360,7 +421,7 @@
 
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
-    .game-card, .project-card, .project-links a{ transition: none; }
+    .game-card, .project-card, .project-links a, .carousel-bar button{ transition: none; }
   }
 </style>
 </head>
@@ -427,8 +488,23 @@ LDatabase
         </article>
 
         <article class="project-card">
-          <img class="project-shot" src="img/myfinance.webp" width="1120" height="630" loading="lazy" decoding="async"
-            alt="Painel do MyFinance com receitas, despesas e saldo do mês, em dados de exemplo.">
+          <div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Telas do MyFinance">
+            <ul class="carousel-track" tabindex="0" aria-label="Telas do MyFinance, use as setas para passar">
+              <li><img class="project-shot" src="img/myfinance-1.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="visão geral" alt="Painel do MyFinance com receitas, despesas e saldo do mês, em dados de exemplo."></li>
+              <li><img class="project-shot" src="img/myfinance-2.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="movimentações" alt="Lista de movimentações do MyFinance, com filtros por tipo e situação."></li>
+              <li><img class="project-shot" src="img/myfinance-3.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="orçamentos" alt="Limites mensais por categoria no MyFinance, com o valor usado e o que resta."></li>
+              <li><img class="project-shot" src="img/myfinance-4.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="tema escuro" alt="Painel do MyFinance no tema escuro."></li>
+            </ul>
+            <div class="carousel-bar" hidden>
+              <button type="button" data-passo="-1" aria-label="Tela anterior do MyFinance"><span aria-hidden="true">←</span></button>
+              <span class="carousel-status" aria-live="polite"></span>
+              <button type="button" data-passo="1" aria-label="Próxima tela do MyFinance"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
           <div class="project-head">
             <h3 class="project-name">MyFinance</h3>
             <span class="project-kind">app pessoal · Windows e Linux</span>
@@ -455,8 +531,23 @@ LDatabase
         </article>
 
         <article class="project-card">
-          <img class="project-shot" src="img/scosocial.webp" width="1120" height="630" loading="lazy" decoding="async"
-            alt="Tela de entrada do ScoSocial, com campos de usuário e senha.">
+          <div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Telas do ScoSocial">
+            <ul class="carousel-track" tabindex="0" aria-label="Telas do ScoSocial, use as setas para passar">
+              <li><img class="project-shot" src="img/scosocial-1.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="início" alt="Página inicial do ScoSocial com novidades das comunidades e uma publicação com foto, em dados fictícios."></li>
+              <li><img class="project-shot" src="img/scosocial-2.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="comunidades" alt="Enquetes de uma comunidade do ScoSocial, com o resultado da votação, em dados fictícios."></li>
+              <li><img class="project-shot" src="img/scosocial-3.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="perfil" alt="Perfil de uma pessoa fictícia no ScoSocial, com amigos, comunidades e abas."></li>
+              <li><img class="project-shot" src="img/scosocial-4.webp" width="1120" height="630" loading="lazy" decoding="async"
+                data-legenda="entrada" alt="Tela de entrada do ScoSocial, com campos de usuário e senha."></li>
+            </ul>
+            <div class="carousel-bar" hidden>
+              <button type="button" data-passo="-1" aria-label="Tela anterior do ScoSocial"><span aria-hidden="true">←</span></button>
+              <span class="carousel-status" aria-live="polite"></span>
+              <button type="button" data-passo="1" aria-label="Próxima tela do ScoSocial"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
           <div class="project-head">
             <h3 class="project-name">ScoSocial</h3>
             <span class="project-kind">rede social · só por convite</span>
@@ -523,5 +614,49 @@ LDatabase
 
   <footer>1 row selected</footer>
 </main>
+<script>
+  // Carrosséis dos projetos: botões, setas do teclado e legenda. O gesto de arrastar é do navegador.
+  document.querySelectorAll('.carousel').forEach(carrossel => {
+    const faixa = carrossel.querySelector('.carousel-track');
+    const barra = carrossel.querySelector('.carousel-bar');
+    const status = carrossel.querySelector('.carousel-status');
+    const telas = [...faixa.querySelectorAll('img')];
+    const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+    let atual = 0;
+    let espera;
+
+    const legenda = () => {
+      const texto = `${atual + 1}/${telas.length} · ${telas[atual].dataset.legenda}`;
+      if (status.textContent !== texto) status.textContent = texto;
+    };
+    const ir = (indice, suave) => {
+      atual = (indice + telas.length) % telas.length;
+      faixa.scrollTo({ left: atual * faixa.clientWidth, behavior: suave && !semMovimento.matches ? 'smooth' : 'instant' });
+      legenda();
+    };
+
+    barra.addEventListener('click', evento => {
+      const botao = evento.target.closest('button');
+      if (botao) ir(atual + Number(botao.dataset.passo), true);
+    });
+    faixa.addEventListener('keydown', evento => {
+      const passo = { ArrowLeft: -1, ArrowRight: 1 }[evento.key];
+      if (!passo) return;
+      evento.preventDefault();
+      ir(atual + passo, true);
+    });
+    // Arrastou com o dedo: a legenda acompanha quando a faixa para
+    faixa.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        atual = Math.round(faixa.scrollLeft / faixa.clientWidth);
+        legenda();
+      }, 120);
+    }, { passive: true });
+
+    barra.hidden = false;
+    legenda();
+  });
+</script>
 </body>
 </html>
