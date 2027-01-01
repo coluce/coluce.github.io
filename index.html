@@ -19,12 +19,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ricardo — Desenvolvedor Delphi Sênior, com os projetos ScoProvider e MyFinance.">
+<meta property="og:image:alt" content="Ricardo — Desenvolvedor Delphi Sênior, com os projetos ScoProvider, MyFinance, ScoSocial e ScoFbCrip.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ricardo — Desenvolvedor Delphi Sênior (VCL/FMX)">
 <meta name="twitter:description" content="Desenvolvedor Delphi Sênior (VCL/FMX) e Head de Desenvolvimento, com experiência em Firebird 2.5, 3 e 4 e sistemas de gestão. Projetos, links e jogos.">
 <meta name="twitter:image" content="https://coluce.com.br/og-image.png">
-<meta name="twitter:image:alt" content="Ricardo — Desenvolvedor Delphi Sênior, com os projetos ScoProvider e MyFinance.">
+<meta name="twitter:image:alt" content="Ricardo — Desenvolvedor Delphi Sênior, com os projetos ScoProvider, MyFinance, ScoSocial e ScoFbCrip.">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -201,6 +201,16 @@
   }
   .project-card:hover{ border-color: var(--amber-dim); }
 
+  .project-shot{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 16px;
+    border: 1px solid var(--panel-line);
+    border-radius: 3px;
+  }
+
   .project-head{
     display: flex;
     align-items: baseline;
@@ -284,6 +294,12 @@
   .project-links a:focus-visible{
     outline: 1px solid var(--amber);
     outline-offset: 4px;
+  }
+
+  .project-soon{
+    color: var(--muted);
+    font-size: 0.76rem;
+    padding-bottom: 2px;
   }
 
   .games{
@@ -411,6 +427,8 @@ LDatabase
         </article>
 
         <article class="project-card">
+          <img class="project-shot" src="img/myfinance.webp" width="1120" height="630" loading="lazy" decoding="async"
+            alt="Painel do MyFinance com receitas, despesas e saldo do mês, em dados de exemplo.">
           <div class="project-head">
             <h3 class="project-name">MyFinance</h3>
             <span class="project-kind">app pessoal · Linux</span>
@@ -433,6 +451,51 @@ LDatabase
             <a href="https://github.com/coluce/myfinance/releases/latest" target="_blank" rel="noopener">
               download <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span>
             </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-shot" src="img/scosocial.webp" width="1120" height="630" loading="lazy" decoding="async"
+            alt="Tela de entrada do ScoSocial, com campos de usuário e senha.">
+          <div class="project-head">
+            <h3 class="project-name">ScoSocial</h3>
+            <span class="project-kind">rede social · só por convite</span>
+          </div>
+          <p class="project-desc">
+            Rede social da família, com cadastro fechado por convite. Tem perfis, publicações,
+            amigos, recados, álbuns de fotos e comunidades com fórum e enquetes.
+          </p>
+          <ul class="tags" aria-label="Tecnologias do ScoSocial">
+            <li>Delphi</li>
+            <li>Firebird</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://coluce.com.br/social/" target="_blank" rel="noopener">
+              entrar <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-shot" src="img/scofbcrip.webp" width="1120" height="630" loading="lazy" decoding="async"
+            alt="Página do ScoFbCrip: “O banco Firebird da sua aplicação, ilegível sem a chave”.">
+          <div class="project-head">
+            <h3 class="project-name">ScoFbCrip</h3>
+            <span class="project-kind">segurança · Firebird</span>
+          </div>
+          <p class="project-desc">
+            Criptografia para bancos Firebird 4 e 5. Os dados deixam de ser legíveis no disco sem a
+            chave, e a aplicação continua usando a mesma conexão e o mesmo SQL.
+          </p>
+          <ul class="tags" aria-label="Tecnologias do ScoFbCrip">
+            <li>Delphi</li>
+            <li>Firebird</li>
+            <li>Windows Server</li>
+          </ul>
+          <div class="project-links">
+            <!-- Quando https://coluce.com.br/databases/ estiver no ar, troque por um link como os dos outros cartões. -->
+            <span class="project-soon">site em breve</span>
           </div>
         </article>
       </div>
