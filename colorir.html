@@ -60,6 +60,12 @@ function mostrarArea(n,pintada){
 }
 function totalAreas(){return desenhos[indice].areas.filter(a=>a[6]===undefined).length}
 function renderPaleta(){ $('palette').innerHTML=cores.map((c,i)=>`<button class="swatch ${i+1===selecionada?'selected':''}" style="background:${c[0]}" data-color="${i+1}" title="${c[1]}"><b>${i+1}</b></button>`).join('');document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{selecionada=+b.dataset.color;renderPaleta();tocarSom('select')}) }
+// Toque fora de qualquer área vale para o número mais próximo, até 22 px: o dedo erra traços finos, como os bigodes.
+function tocarDesenho(e){
+ let el=e.target.closest('[data-id]');
+ if(!el){let menor=22;$('drawing').querySelectorAll('.num:not(.hidden)').forEach(t=>{const r=t.getBoundingClientRect(),dist=Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY);if(dist<menor){menor=dist;el=t}})}
+ if(el)pintarArea(+el.dataset.id)
+}
 function pintarArea(n){
  const d=desenhos[indice];n=d.areas[n][6]??n;if(feitos.has(n))return;
  const esperado=d.areas[n][1],el=$('drawing').querySelector(`.area[data-id="${n}"]`);
@@ -86,5 +92,5 @@ function carregarProgresso(){
  $('timer').textContent=new Date(segundos*1000).toISOString().substring(14,19)
 }
 function mostrarToast(t){const x=$('toast');x.textContent=t;x.classList.add('show');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('show'),2400)}
-$('startBtn').onclick=iniciarJogo;$('nextBtn').onclick=()=>carregarDesenho(indice+1);$('celebrateNext').onclick=()=>{$('celebration').classList.add('hidden');carregarDesenho(indice+1)};$('undoBtn').onclick=desfazer;$('restartBtn').onclick=recomecar;$('drawing').onclick=e=>{const el=e.target.closest('[data-id]');if(el)pintarArea(+el.dataset.id)};$('hintBtn').onclick=dica;$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';localStorage.setItem('atelier-dark',document.body.classList.contains('dark'))};$('soundBtn').onclick=()=>{som=!som;$('soundBtn').textContent=som?'🔊':'🔇';if(som)tocarSom('select')};$('zoomIn').onclick=()=>{zoom=Math.min(1.35,zoom+.1);$('drawing').style.transform=`scale(${zoom})`};$('zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);$('drawing').style.transform=`scale(${zoom})`};if(localStorage.getItem('atelier-dark')==='true'){$('themeBtn').click()}
+$('startBtn').onclick=iniciarJogo;$('nextBtn').onclick=()=>carregarDesenho(indice+1);$('celebrateNext').onclick=()=>{$('celebration').classList.add('hidden');carregarDesenho(indice+1)};$('undoBtn').onclick=desfazer;$('restartBtn').onclick=recomecar;$('drawing').onclick=tocarDesenho;$('hintBtn').onclick=dica;$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';localStorage.setItem('atelier-dark',document.body.classList.contains('dark'))};$('soundBtn').onclick=()=>{som=!som;$('soundBtn').textContent=som?'🔊':'🔇';if(som)tocarSom('select')};$('zoomIn').onclick=()=>{zoom=Math.min(1.35,zoom+.1);$('drawing').style.transform=`scale(${zoom})`};$('zoomOut').onclick=()=>{zoom=Math.max(.8,zoom-.1);$('drawing').style.transform=`scale(${zoom})`};if(localStorage.getItem('atelier-dark')==='true'){$('themeBtn').click()}
 </script></body></html>
